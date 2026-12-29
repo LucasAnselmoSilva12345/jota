@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Fontes carregadas via next/font em _app.tsx */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+}
+
+@theme {
+  /* Coral do logo: usar só como acento (contraste 3.2:1 em branco). */
+  --color-brand: #f05841;
+  /* Variante para texto e botões (contraste 6.1:1 em branco, AA). */
+  --color-brand-strong: #b4321e;
+  --color-brand-deep: #8f2615;
+  --color-ink: #141414;
+}
+
+@layer base {
+  html {
+    /* Compensa o header fixo ao navegar por âncoras (ex.: skip link). */
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-strong);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 25%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
