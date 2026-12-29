@@ -15,7 +15,9 @@ export function Seo({ title, description, image, noIndex = false }: SeoProps) {
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      {image && <meta property="og:image" content={image} />}
+      {image?.startsWith("https://") && (
+        <meta property="og:image" content={image} />
+      )}
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
     </Head>
   );

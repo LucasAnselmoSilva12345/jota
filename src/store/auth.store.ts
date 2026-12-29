@@ -38,6 +38,21 @@ export const useAuthStore = create<AuthState>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
+      // O localStorage pode ser alterado pelo usuário: valida o que foi lido.
+      merge: (persisted, current) => {
+        const data = (persisted ?? {}) as Partial<
+          Pick<AuthState, "token" | "favorites">
+        >;
+        return {
+          ...current,
+          token: data.token === FAKE_TOKEN ? FAKE_TOKEN : null,
+          favorites: Array.isArray(data.favorites)
+            ? data.favorites.filter(
+                (id): id is string => typeof id === "string" && id.length <= 64
+              )
+            : [],
+        };
+      },
       partialize: ({ token, favorites }) => ({ token, favorites }),
       onRehydrateStorage: () => () => useAuthStore.setState({ hydrated: true }),
     }

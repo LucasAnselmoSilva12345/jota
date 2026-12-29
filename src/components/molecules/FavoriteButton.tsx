@@ -10,7 +10,7 @@ interface FavoriteButtonProps {
 
 const styles = {
   overlay:
-    "absolute right-2 top-2 z-10 inline-flex size-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white hover:scale-105",
+    "absolute right-2 top-2 z-10 inline-flex size-11 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white hover:scale-105",
   inline:
     "inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-300 px-4 text-sm font-semibold text-ink transition-colors hover:border-ink aria-pressed:border-brand-strong aria-pressed:text-brand-strong",
 };
@@ -41,7 +41,8 @@ export function FavoriteButton({
           isFavorited ? "fill-brand text-brand" : ""
         }`}
       />
-      {variant === "inline" && (isFavorited ? "Favoritado" : "Favoritar")}
+      {/* Texto fixo: o estado é anunciado por aria-pressed (evita "Favoritado, pressionado"). */}
+      {variant === "inline" && "Favoritar"}
     </button>
   );
 }

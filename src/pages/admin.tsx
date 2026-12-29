@@ -44,6 +44,11 @@ export default function Admin({ news, hasError }: AdminProps) {
         noIndex
       />
       {/* Header e footer aparecem já; o conteúdo só depois de confirmar a sessão. */}
+      {!ready && (
+        <p role="status" className="py-16 text-center text-neutral-600">
+          {hydrated ? "Redirecionando…" : "Verificando sessão…"}
+        </p>
+      )}
       {ready && (
         <section aria-labelledby="favoritos-titulo">
           <div className="mb-8 border-b border-neutral-200 pb-6">
