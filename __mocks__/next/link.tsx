@@ -1,11 +1,13 @@
-import { ReactNode } from 'react';
+import type { AnchorHTMLAttributes } from "react";
 
-export default function MockLink({
-  href,
-  children,
-}: {
+type MockLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
-  children: ReactNode;
-}) {
-  return <a href={href}>{children}</a>;
+};
+
+export default function MockLink({ href, children, ...props }: MockLinkProps) {
+  return (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  );
 }
