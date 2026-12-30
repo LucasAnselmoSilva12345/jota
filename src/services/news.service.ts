@@ -1,4 +1,4 @@
-import { ALLOWED_IMAGE_HOSTS } from "@/config/imageHosts";
+import { ALLOWED_IMAGE_HOSTS, FALLBACK_PHOTO } from "@/config/imageHosts";
 import type { News } from "@/types/news";
 
 /** Executa apenas no servidor (getStaticProps / getStaticPaths). */
@@ -7,8 +7,6 @@ const REQUEST_TIMEOUT_MS = 8000;
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
 /** IDs aceitos na rota /noticia/[id]. */
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
-/** Imagem usada quando a API devolve uma URL inválida ou de host não permitido. */
-const FALLBACK_PHOTO = "https://picsum.photos/seed/jota-fallback/1200/800";
 
 function resolveApiUrl(): string {
   const url = process.env.NEWS_API_URL ?? DEFAULT_API_URL;
